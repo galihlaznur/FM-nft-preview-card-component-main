@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- displays site properly based on user's device -->
+
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+
+  <title>Frontend Mentor | NFT preview card component</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap" rel="stylesheet">
+
+  <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+  <style>
+    :root {
+      --primary-blue-500: hsl(215, 51%, 70%);
+      --primary-cyan-400: hsl(178, 100%, 50%);
+
+      --neutral-blue-950-main-BG: hsl(217, 54%, 11%);
+      --neutral-blue-900-card-BG: hsl(216, 50%, 16%);
+      --neutral-blue-800-line: hsl(215, 32%, 27%);
+      --neutral-white: hsl(0, 0%, 100%);
+    }
+
+    * {
+      padding: 0;
+      margin: 0;
+      box-sizing: border-box;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 1.5rem;
+      font-family: 'Outfit', sans-serif;
+      background-color: var(--neutral-blue-950-main-BG);
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      width: 100%;
+      max-width: 24rem;
+      padding: 2rem;
+      margin-top: auto;
+      margin-bottom: auto;
+      border-radius: 1rem;
+      background-color: var(--neutral-blue-900-card-BG);
+    }
+
+    .img-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 1rem;
+      overflow: hidden;
+    }
+
+    .img-wrapper>a>img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .img-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      height: 100%;
+      background-color: color-mix(in srgb, var(--primary-cyan-400), transparent 50%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .img-wrapper:active .img-overlay,
+    .img-wrapper:hover .img-overlay {
+      opacity: 1;
+      cursor: pointer;
+    }
+
+    .card-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--neutral-white);
+    }
+
+    .card-title a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .card-title:active,
+    .card-title:hover {
+      color: var(--primary-cyan-400);
+      cursor: pointer;
+    }
+
+    .card-desc {
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--primary-blue-500);
+    }
+
+    .detail-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .icon-container {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .icon-wrapper {
+      width: 1.25rem;
+      height: 1.25rem;
+      aspect-ratio: 1 / 1;
+    }
+
+    .icon-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .price-value {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--primary-cyan-400);
+    }
+
+    .date-count {
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--primary-blue-500);
+    }
+
+    hr {
+      border: 0;
+      border-top: 1px solid var(--neutral-blue-800-line);
+    }
+
+    .creator {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .creator-img-wrapper {
+      width: 3rem;
+      height: 3rem;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      border: 1px solid var(--neutral-white);
+    }
+
+    .creator-img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .creator-text {
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--primary-blue-500);
+    }
+
+    .creator-name {
+      font-weight: 400;
+      color: var(--neutral-white);
+      text-decoration: none;
+    }
+
+    .creator-name:active,
+    .creator-name:hover {
+      color: var(--primary-cyan-400);
+      cursor: pointer;
+    }
+
+    .attribution {
+      margin-top: 1.5rem;
+      font-size: 0.6875rem;
+      text-align: center;
+      color: var(--neutral-white);
+    }
+
+    .attribution a {
+      color: var(--primary-cyan-400);
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+    <article class="card">
+      <div class="img-wrapper">
+        <a href="#">
+          <img src="./images/image-equilibrium.jpg" alt="Image Equilibrium">
+
+          <div class="img-overlay">
+            <img src="./images/icon-view.svg" alt="View Icon">
+          </div>
+        </a>
+      </div>
+      <h2 class="card-title"><a href="#">Equilibrium #3429</a></h2>
+      <p class="card-desc">Our Equilibrium collection promotes balance and calm.</p>
+      <div class="detail-container">
+        <div class="icon-container">
+          <div class="icon-wrapper">
+            <img src="./images/icon-ethereum.svg" alt="Icon Ethereum">
+          </div>
+          <p class="price-value">0.041 ETH</p>
+        </div>
+        <div class="icon-container">
+          <div class="icon-wrapper">
+            <img src="./images/icon-clock.svg" alt="Icon Clock">
+          </div>
+          <p class="date-count">3 days left</p>
+        </div>
+      </div>
+      <hr>
+      <div class="creator">
+        <div class="creator-img-wrapper">
+          <img src="./images/image-avatar.png" alt="Image Avatar">
+        </div>
+        <p class="creator-text">Creation of <a href="#" class="creator-name">Jules Wyvern</a></p>
+      </div>
+    </article>
+
+    <footer class="attribution">
+      Challenge by <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>.
+      Coded by <a href="#">galihlaznur</a>.
+    </footer>
+  </main>
+</body>
+
+</html>
